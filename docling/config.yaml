@@ -1,0 +1,48 @@
+# Configuration file for Docling RAG Pipeline
+
+# Database Configuration (ChromaDB)
+database:
+  type: "chromadb"
+  persist_directory: "./chroma_db"
+  collection_name: "docling_collection"
+  namespace: "default"
+
+# Document Processing Configuration
+document:
+  supported_file_types: [".pdf"]
+  max_tokens: 512
+  extract_images: true
+  extract_tables: true
+  image_output_dir: "./extracted_images"
+  
+# Model Configuration
+model:
+  # Embeddings model
+  embeddings: "text-embedding-3-small"
+  
+  # Tokenizer for chunking
+  tokenizer: "sentence-transformers/all-MiniLM-L6-v2"
+  
+  # LLM for generation
+  llm: "gpt-4o-mini"
+  temperature: 0.0
+
+# Docling PDF Pipeline Options
+pdf_pipeline:
+  do_ocr: true
+  do_table_structure: true
+  table_structure_options:
+    do_cell_matching: true
+  images_scale: 2.0
+  generate_page_images: false
+  generate_picture_images: true
+
+# Retrieval Configuration
+retrieval:
+  top_k: 5
+  score_threshold: 0.0
+
+# Logging
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"

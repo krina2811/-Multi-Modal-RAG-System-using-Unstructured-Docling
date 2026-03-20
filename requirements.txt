@@ -1,0 +1,16 @@
+unstructured
+chromadb 
+tiktoken
+langchain
+langchain-community
+langchain-openai
+langchain-groq
+langchain-chroma
+python-dotenv
+pillow
+lxml
+ipython
+docling
+langchain-docling
+langchain-milvus
+
